@@ -1,0 +1,2 @@
+for PyCharm Update Download
+https://youtrack.jetbrains.com/articles/PY-A-233538417/PyCharm-2024.3.6-243.26574.90-build-Release-Notes

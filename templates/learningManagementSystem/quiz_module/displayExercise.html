@@ -1,0 +1,72 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block content %}
+<div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="welcome-section">
+            <h1>Welcome back, {{ request.user.firstName|default:user.username }}!</h1>
+            <p>Practice Exercise..</p>
+
+        </div>
+    </header>
+
+    <!-- Progress Overview -->
+
+
+    <!-- Customized Recommended Content -->
+
+    <!-- Recommended Content -->
+    {% if prac_exs %}
+    {% for item in prac_exs %}
+    <section class="recommended-section">
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href=''">
+              <h5>EXERCISE QUESTIONS...</h5>
+              <p style="word-break: break-word; padding :5px;">
+                {{item.exs_question}}
+              </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="recommended-section">
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href=''">
+              <h5>SOLUTION TO EXERCISE..</h5>
+               <p style="word-break: break-word; padding :5px;">
+                 {{item.exs_solution}}
+               </p>
+            </div>
+        </div>
+        {% if module_exs.course.courseOwner == request.user %}
+        <a href="{% url 'delete' pk=item.id del_obj='del_exercise' %}" style="color: white; text-decoration:none; margin:50px;">
+            <button class="start-btn">Delete Exercise<i class="fas fa-play"></i></button>
+        </a>
+        {% endif %}
+    </section>
+    <br>
+    {% endfor %}
+
+    {% else %}
+    <section class="recommended-section">
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href=''">
+                <div class="course-sidebar">
+                    <p>No Exercise has been Add to this Module..</p>
+                    <div class="course-meta">
+                        <span class="difficulty difficulty-{{ next_module.difficulty }}">You will be see Added exercises here..</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+
+
+
+    <!-- Recent Activity -->
+</div>
+{% endblock %}

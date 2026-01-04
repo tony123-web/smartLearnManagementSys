@@ -1,0 +1,32 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block title %}Activity Feed - LearnSmart{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="feed-header">
+        <h1>Activity Feed</h1>
+        <div class="feed-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+<!--            <button class="filter-btn" data-filter="achievements">Achievements</button>-->
+            <a href="{% url 'user-progress' pk=request.user.id %}">
+                <button class="filter-btn" data-filter="progress">Progress</button>
+            </a>
+<!--            <button class="filter-btn" data-filter="social">Social</button>-->
+        </div>
+    </header>
+
+    <div class="activity-feed" id="activityFeed">
+        {% for activity in recent_act %}
+        <div class="activity-item achievement">
+            <div class="activity-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="activity-content">
+                <h4>🏆 {{activity.num_action}} time(s)</h4>
+                <p>{{activity.ret_comment}}</p>
+                <span class="activity-time">{{activity.ret_created|timesince}} ago</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

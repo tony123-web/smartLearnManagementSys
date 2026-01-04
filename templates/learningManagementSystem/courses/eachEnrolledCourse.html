@@ -1,0 +1,62 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block title %}{{ course.title }} - LearnSmart{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="course-hero">
+        <div class="course-main">
+            <h1>{{ course.title}}</h1>
+            <div class="course-rating">
+<!--                <span class="stars">★★★★★</span>-->
+<!--                <span>4.8 (1,250 ratings)</span>-->
+            </div>
+            <div class="course-stats">
+                {% if course.beginner %}
+                <span><i class="fas fa-clock"></i>Beginner Course.</span>
+                {% elif course.intermediate %}
+                <span><i class="fas fa-play"></i>Intermediate Course</span>
+                {% elif course.advance %}
+                <span><i class="fas fa-play"></i>Advance Course</span>
+                {% endif %}
+                <span><i class="fas fa-users"></i> {{course.numbStudent}} students</span>
+                <span><i class="fas fa-play"></i>{{module_count| default:0}} Modules</span>
+            </div>
+            <div class="course-actions">
+
+            </div>
+        </div>
+      <br>
+        {% for item in course_module %}
+        <div style=" display: flex; justify-content: center; align-items: center;">
+            <div class="course-sidebar">
+            <div class="instructor-card">
+              <a href="{% url 'courseDetail' pk=item.id %}">
+                <img style="width: 200px;height: 200px;border-radius: 20px;" src="{{item.mduImage.url}}" alt="Instructor">
+              </a>
+            </div>
+        </div>
+            <div class="course-content">
+        <div class="content-tabs">
+            <div class="owner-details">
+                <h3>{{item.course.courseOwner.firstName}} {{item.course.courseOwner.lastName}}</h3>
+                <p>{{item.specialization}}</p>
+            </div>
+            <button class="tab active" data-tab="curriculum">Curriculum</button>
+            <button class="tab" data-tab="reviews">Reviews</button>
+        </div>
+        <div class="tab-content active" id="curriculum">
+            <div class="modules-list">
+                <div class="module-item">
+                    <span class="module-number">Number {{item.level}}</span>
+                    <h4>{{item.title}}</h4>
+                    <span class="module-duration">{{item.duration}} secs</span>
+                </div>
+                <!-- More modules -->
+            </div>
+        </div>
+    </div>
+        </div><br>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

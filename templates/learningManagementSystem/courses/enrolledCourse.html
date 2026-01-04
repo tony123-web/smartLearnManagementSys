@@ -1,0 +1,58 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block content %}
+<div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="welcome-section">
+            <h1>Welcome back, {{ request.user.firstName|default:user.username }}!</h1>
+            <p>Your personalized learning journey awaits</p>
+        </div>
+    </header>
+
+    <!-- Progress Overview -->
+
+
+    <!-- Customized Recommended Content -->
+
+    <!-- Recommended Content -->
+    {% if course_enrolled %}
+    {% for item in course_enrolled %}
+    <section class="recommended-section">
+        <h2>{{item.stdCourse.title}}</h2>
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'each_enrolled_detail' pk=item.stdCourse.id %}'">
+                <div class="course-header">
+                    <i class="fas fa-star"></i>
+                    <span>{{item.stdCourse.courseOwner.firstName}} {{item.stdCourse.courseOwner.lastName}}</span>
+                </div>
+                <h3>{{ next_module.title }}</h3>
+                <p>{{ next_module.course.title }}</p>
+                <div class="course-meta">
+
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">Start Module</span>
+                    <button class="start-btn">Module<i class="fas fa-play"></i></button>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endfor %}
+
+    {% else %}
+    <section class="recommended-section">
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'course_list' %}'">
+                <p>All Enrolled Courses will shown here..</p>
+                <div class="course-meta">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">Enroll for  Course</span>
+                    <button class="start-btn">Enroll Now <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Recent Activity -->
+</div>
+{% endblock %}

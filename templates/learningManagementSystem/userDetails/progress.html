@@ -1,0 +1,84 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block title %}Progress Analytics - LearnSmart{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="analytics-header">
+        <h1>Your Learning Analytics</h1>
+        <p>Track your progress and identify areas for improvement</p>
+    </header>
+
+    <div class="analytics-grid">
+        <div class="analytics-card performance-trends">
+            <h3>Performance Over Time</h3>
+            <div class="chart-container" data-chart="line">
+                <canvas id="performanceChart" width="400" height="200"></canvas>
+            </div>
+            <div class="analytics-stats">
+                <span class="stat-highlight">{{total_percent}}% Attained</span>
+                <span>For All Enrolled Course</span>
+            </div>
+        </div>
+
+        <div class="analytics-card skill-breakdown">
+            <h3>Skill Breakdown</h3>
+            {% if course_and_percent_progress %}
+            <div class="skills-grid">
+                {% for item in course_and_percent_progress %}
+                <div class="skill-item" data-score="{{item.1}}">
+                    <span class="skill-name">{{ item.0.title }}</span>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: {{item.1}}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+             <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'enrolled_course' %}'">
+                <div class="course-header">
+                    <i class="fas fa-star"></i>
+                    <span>You have no completed module recently</span>
+                </div>
+                <div class="course-meta">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">Check Module</span>
+                    <button class="start-btn">Start Module <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+            {% endif %}
+        </div>
+
+        <div class="analytics-card completion">
+            <h3>Course Completion</h3>
+            {% if course_and_percent_progress %}
+            <div class="completion-circles">
+                {% for item in course_and_percent_progress %}
+                <div class="completion-circle" data-progress="{{ item.1 }}">
+                    <span class="circle-value">{{item.1}}%</span>
+                    <span>:: {{ item.0.title }}</span>
+                </div>
+                 {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="analytics-insights">
+        <h3>Learning Insights</h3>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <i class="fas fa-trophy"></i>
+                <h4>Top Performance</h4>
+                <p>{{top_perform}}% is your highest performance.</p>
+            </div>
+            <div class="insight-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Modules Completed..</h4>
+                {% for item in completed_mod %}
+                <p>{{item.module_content.title}}...</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

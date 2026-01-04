@@ -1,0 +1,51 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block title %}Course - LearnSmart{% endblock title %}
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Create A COURSE</h1>
+        </div>
+        <form class="auth-form" id="registerForm" method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <select id="categoryFilter" name="course_level" required>
+                <option value="">Course for?.</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advance">Advance</option>
+            </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Course Title(60 max.).</label>
+                    <input type="text" name="course_title" placeholder="Python for Beginners..." maxlength="60" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" name="description" placeholder="add small description..." required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Cover Image</label>
+                <input type="file" name="course_cover" required>
+            </div>
+
+            <button type="submit" class="auth-btn">Create Course</button>
+        </form><br>
+        <div class="owner-action" style="display: flex; gap: 5px; justify-content: center;">
+            <div class="action-option">
+                <a href="{% url 'create_module' %}" style="color: white; text-decoration:none; margin:50px;">
+                    <button class="start-btn">Add Module<i class="fas fa-play"></i></button>
+                </a>
+            </div>
+            <div class="action-option">
+                <a href="{% url 'practice_exercise' %}" style="color: white; text-decoration:none;">
+                    <button class="start-btn">Add Exercise<i class="fas fa-play"></i></button>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

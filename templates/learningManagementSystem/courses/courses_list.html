@@ -1,0 +1,104 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block title %}Courses - LearnSmart{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="page-header">
+        <h1>
+        </h1>
+        <div class="page-actions">
+            <form method="GET">
+                <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="search" placeholder="Search courses..." id="courseSearch">
+                    <button class="start-btn">search<i class="fas fa-play"></i></button>
+            </div>
+            </form>
+            <br>
+            <form method="GET">
+                <select id="categoryFilter" name="category">
+                <option value="">All Categories</option>
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="business">Business</option>
+                </select>
+                    <select id="difficultyFilter" name="level">
+                    <option value="">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advance">Advanced</option>
+                </select>
+                <button class="start-btn">search<i class="fas fa-play"></i></button>
+            </form>
+        </div>
+    </header><br>
+    <div>
+        <a href="{% url 'enrolled_course' %}" style=" text-decoration:none;">
+            <button style="background-color: white;" class="filter-btn" data-filter="achievements">Enrolled Course</button>
+        </a>
+        <button  style="background-color: white;" class="filter-btn" data-filter="achievements">{{courses.count}} Courses Available..</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+        <!-- Dynamic course cards populated by JS demo data -->
+        {% for item in courses %}
+        <div class="course-card" onclick="window.location.href='/course-details/{{item.id}}'">
+                <div class="course-image" style="background-image: url('/static/images/${course.image}')">
+                    <img style="width: 100%;height: 100%;border-radius: 20px;" src="{{item.cusImage.url}}">
+                    <div class="course-badge difficulty-${course.difficulty}">{{item.}}</div>
+                </div>
+                <div class="course-info">
+                    <h3>{{item.title}}</h3>
+                    <div class="course-meta">
+                        <span style="word-break: break-word;" class="category">{{item.description}}</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                        <span class="students">{{item.numbStudent}} Students</span>
+                        <div>
+                            <span class="students">Course by : </span>
+                            <span class="students">{{item.courseOwner.firstName}} {{item.courseOwner.lastName}}</span>
+                        </div>
+                        <button class="btn-primary large" onclick="window.location.href=''">Enroll Now - Free</button>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!--<script>-->
+<!--    // Demo course data - replace with Django context-->
+<!--    const demoCourses = [-->
+<!--        {id:1, title:"Python for Beginners", category:"Development", difficulty:1, rating:4.8, students:1250, image:"python.jpg"},-->
+<!--        {id:2, title:"Advanced JavaScript", category:"Development", difficulty:4, rating:4.6, students:890, image:"js.jpg"},-->
+<!--        {id:3, title:"UI/UX Design Mastery", category:"Design", difficulty:3, rating:4.9, students:2100, image:"design.jpg"}-->
+<!--    ];-->
+
+<!--    function renderCourses(courses) {-->
+<!--        const grid = document.getElementById('coursesGrid');-->
+<!--        grid.innerHTML = courses.map(course => `-->
+<!--            <div class="course-card" onclick="window.location.href='/course/${course.id}/'">-->
+<!--                <div class="course-image" style="background-image: url('/static/images/${course.image}')">-->
+<!--                    <div class="course-badge difficulty-${course.difficulty}">Level ${course.difficulty}</div>-->
+<!--                </div>-->
+<!--                <div class="course-info">-->
+<!--                    <h3>${course.title}</h3>-->
+<!--                    <div class="course-meta">-->
+<!--                        <span class="category">${course.category}</span>-->
+<!--                        <div class="rating">-->
+<!--                            <i class="fas fa-star"></i>-->
+<!--                            <span>${course.rating}</span>-->
+<!--                        </div>-->
+<!--                        <span class="students">${course.students} students</span>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        `).join('');-->
+<!--    }-->
+
+<!--    renderCourses(demoCourses);-->
+<!--</script>-->
+{% endblock %}

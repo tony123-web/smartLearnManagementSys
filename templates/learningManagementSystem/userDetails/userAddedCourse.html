@@ -1,0 +1,58 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block title %}Your Courses - LearnSmart{% endblock %}
+{% block content %}
+<div class="page-container">
+    <header class="page-header">
+        <h1>All Courses..({{course.count}} in total)</h1>
+        <div class="page-actions">
+            <form method="GET">
+                <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="search" placeholder="Search courses..." id="courseSearch">
+                    <button class="start-btn">search<i class="fas fa-play"></i></button>
+            </div>
+            </form><br>
+            <div>
+                <a href="{% url 'create_module' %}" style="color: white; text-decoration:none; margin:50px;">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}"></span>
+                    <button class="start-btn">Add Module<i class="fas fa-play"></i></button>
+                </a>
+                <a href="{% url 'create_course' %}" style="color: white; text-decoration:none;">
+                    <button class="start-btn">Add Course<i class="fas fa-play"></i></button>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="courses-grid" id="coursesGrid">
+        <!-- Dynamic course cards populated by JS demo data -->
+        {% for item in course %}
+        <div class="course-card" onclick="window.location.href='/course-details/{{item.id}}'">
+                <div class="course-image" style="background-image: url('/static/images/${course.image}')">
+                    <img style="width: 100%;height: 100%;border-radius: 20px;" src="{{item.cusImage.url}}">
+                    <div class="course-badge difficulty-${course.difficulty}">{{item.}}</div>
+                </div>
+                <div class="course-info">
+                    <h3>{{item.title}}</h3>
+                    <div class="course-meta">
+                        <span style="word-break: break-word;" class="category">{{item.description}}</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                        <span class="students">{{item.numbStudent}} Students</span>
+                        <div>
+                            <span class="students">Course by : </span>
+                            <span class="students">{{item.courseOwner.firstName}} {{item.courseOwner.lastName}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <a href="{% url 'delete' pk=item.id del_obj='del_course' %}">
+            <button class="start-btn">DELETE <i class="fas fa-play"></i></button>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,23 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block title %}Delete - LearnSmart{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="/">
+                <i class="fas fa-sign-in-alt"></i>
+            </a>
+            <h1>Delete Action..</h1>
+            <p>If you delete, this course will no longer be visible to student..</p>
+        </div>
+        <form class="auth-form" id="loginForm" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="auth-btn">Delete</button>
+        </form>
+
+        <div class="auth-footer">
+
+        </div>
+    </div>
+</div>
+{% endblock %}

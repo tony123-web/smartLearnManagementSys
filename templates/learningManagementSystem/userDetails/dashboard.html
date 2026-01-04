@@ -1,0 +1,160 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block content %}
+<div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="welcome-section">
+            <h1>Welcome back, {{ request.user.firstName|default:user.username }}!</h1>
+            <p>Your personalized learning journey awaits</p>
+        </div>
+        <div class="header-actions">
+            <a href="{%url 'inst_notice' %}" style="text-decoration:none;">
+                <div class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell" style="color:white;"></i>
+                    {% if instructor.course_owner == request.user %}
+                    <span style="color:red;" class="notification-badge">{{notice.count}}</span>
+                    {% elif student.student == request.user %}
+                    <span style="color:red;" class="notification-badge">{{studentNot.count}}</span>
+                    {% endif %}
+                </div>
+            </a><br>
+            <div class="user-profile">
+                {% if request.user.profImage %}
+                <a href="{% url 'user-profile' pk=request.user.id %}">
+                    <img style="width: 60px;height: 60px;border-radius: 20px;" src="{{request.user.profImage.url}}" alt="Profile" class="profile-avatar">
+                </a>
+
+                {% else %}
+                <img style="width: 60px;height: 60px;border-radius: 20px;" src="" alt="Profile" class="profile-avatar">
+                {% endif %}
+            </div>
+            <a href="{% url 'user-profile' pk=request.user.id %}">
+                <button class="start-btn">View Profile<i class="fas fa-play"></i></button>
+            </a><br><br>
+            <div class="course-meta">
+                    <a href="{% url 'enrolled_course' %}" style="color: white; text-decoration:none;">
+                        <button class="start-btn">View Enrolled Courses<i class="fas fa-play"></i></button>
+                    </a>
+            </div>
+            <br>
+            <div class="user-log-out">
+                <a href="{% url 'logout' %}" style="color:red; text-decoration:none;"> <span>LOG OUT</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Overview -->
+    <section class="progress-overview">
+        <div class="progress-cards">
+            <div class="progress-card" onclick="window.location.href='{% url 'user-progress' pk=request.user.id %}'">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overall Progress</span>
+                </div>
+                <div class="progress-circle" data-progress="50">
+                    <span class="progress-value" >{{total_percent}}%</span>
+                </div>
+            </div>
+            <div class="progress-card">
+                <div class="card-stats">
+                    <div class="stat-item">
+                        {% if allCompMod %}
+                        <span class="stat-number">{{allCompMod}}</span>
+                        {% else %}
+                        <span class="stat-number">0</span>
+                        {% endif %}
+                        <span>Modules Completed</span>
+                    </div>
+<!--                    <div class="stat-item">-->
+<!--                        <span class="stat-number">{{ avg_score|floatformat:1 }}%</span>-->
+<!--                        <span>Average Score</span>-->
+<!--                    </div>-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customized Recommended Content -->
+    <section class="recommended-section">
+
+        <h2>Quick Actions.....</h2>
+        {% if request.user.is_instructor == True %}
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'create_course' %}'">
+                <div class="course-meta">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">Add Course</span>
+                    <button class="start-btn">Course<i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'user-activity' pk=request.user.id %}'">
+                <div class="course-meta">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">See Activity</span>
+                    <button class="start-btn">Activity <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'user-progress' pk=request.user.id %}'">
+                <div class="course-meta">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">View Progress</span>
+                    <button class="start-btn">Progress <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Content -->
+    <section class="recommended-section">
+        <h2>Recommended for You</h2>
+        {% if recommend %}
+        {% for item in recommend %}
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'recomd_module' pk=item.id %}'">
+                <div class="course-header">
+                    <i class="fas fa-star"></i>
+                    <span> 🎉🎉 Next Recommended</span>
+                </div>
+                <h3>{{ item.title }}</h3>
+                <p>Course: {{ item.course.title }}</p>
+                <div class="course-meta">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">View Now</span>
+                    <button class="start-btn">Start Module <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="recommended-grid">
+            <div class="course-card recommended" onclick="window.location.href='{% url 'enrolled_course' %}'">
+                <div class="course-header">
+                    <i class="fas fa-star"></i>
+                    <span>You have no completed module recently</span>
+                </div>
+                <div class="course-meta">
+                    <span class="difficulty difficulty-{{ next_module.difficulty }}">Check Module</span>
+                    <button class="start-btn">Start Module <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="activity-section">
+        <h2>Recent Activity</h2>
+        <div class="activity-list">
+            {% for activity in recent_act %}
+            <div class="activity-item">
+                <i class="fas fa-check-circle activity-icon success"></i>
+                <span>{{activity.ret_comment}} {{activity.num_action}} time(s)</span>
+                <span class="activity-time">{{activity.ret_created|timesince}} ago</span>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

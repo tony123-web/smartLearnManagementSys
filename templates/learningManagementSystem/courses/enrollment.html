@@ -1,0 +1,23 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block title %}Enrollment - LearnSmart{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="/">
+                <i class="fas fa-sign-in-alt"></i>
+            </a>
+            <h1>Enrollment..</h1>
+            <p>Enroll in to continue your learning journey</p>
+        </div>
+        <form class="auth-form" id="loginForm" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="auth-btn">Enroll</button>
+        </form>
+
+        <div class="auth-footer">
+
+        </div>
+    </div>
+</div>
+{% endblock %}

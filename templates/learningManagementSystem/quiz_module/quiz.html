@@ -1,0 +1,40 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block title %}Quiz: {{ quiz.question }} - LearnSmart{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <div class="quiz-meta">
+                <span class="difficulty difficulty-{{ quiz.difficulty }}">Level {{ quiz.difficulty }}</span>
+                <span class="quiz-timer" id="quizTimer">15:00</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quizProgress" style="width: 20%"></div>
+                </div>
+                <span class="question-counter">Question 1 of 10</span>
+            </div>
+        </div>
+
+        <div class="quiz-content">
+            <div class="question-container">
+                <h2 id="quizQuestion">{{ quiz.question }}</h2>
+                <form class="quiz-form" id="quizForm">
+                    <div class="options-grid" id="quizOptions">
+                        <!-- Dynamic options from quiz.options JSONField -->
+                        {% for option in quiz.options %}
+                        <label class="option-card">
+                            <input type="radio" name="answer" value="{{ option.text }}" class="option-input">
+                            <span class="option-text">{{ option.text }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <div class="quiz-actions">
+                        <button type="button" class="btn-outline" id="prevQuestion">Previous</button>
+                        <button type="submit" class="btn-primary">Next Question</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

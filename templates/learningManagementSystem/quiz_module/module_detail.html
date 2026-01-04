@@ -1,0 +1,138 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% load static %}
+{% block title %}{{ course_module.title }} - LearnSmart{% endblock %}
+{% block content %}
+<div class="page-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+        <a href="{% url 'user-board' pk=request.user.id %}"><i class="fas fa-home"></i> Dashboard</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="#">Course Content...</a>
+        <i class="fas fa-chevron-right"></i>
+        <span> </span>
+    </nav>
+
+    <div class="module-hero">
+        <div class="module-header">
+            <div class="module-meta">
+                {% if course_module.course.beginner %}
+                <span class="difficulty difficulty-{{ module.difficulty }}">Level: Beginner Course..</span>
+                {% elif course_module.course.intermediate %}
+                 <span class="difficulty difficulty-{{ module.difficulty }}">Level: Intermediate Course..</span>
+                {% elif course.advance %}
+                <span class="difficulty difficulty-{{ module.difficulty }}">Level: Advance Course..</span>
+                {% endif %}
+                <span class="module-progress" data-progress="{{ module_progress.score|default:0 }}">
+                    <i class="fas fa-chart-line"></i>Active..
+                </span>
+            </div>
+            <h1 style="word-break: break-word; padding :5px;">{{ course_module.title }}</h1>
+            <p style="word-break: break-word; padding :5px;">{{ course_module.description }}</p>
+        </div>
+        <div class="module-actions">
+            <button class="btn-primary large" onclick="window.location.href='{% url 'display_exercise' pk=course_module.id %}'">
+                Start Exercise <i class="fas fa-play"></i>
+            </button>
+            <button class="btn-outline">
+                <i class="fas fa-bookmark"></i> Add to Favorites
+            </button>
+        </div>
+    </div>
+    <div class="status-message">
+        <p id="statusMessage" style="font-size:18px; font-weight:bold; color:green;"></p>
+    </div>
+    <div class="module-content">
+        <div class="content-sections">
+            <section class="content-section active" data-section="overview">
+                <h2>Module Overview</h2>
+                <div class="content-grid">
+                    <div class="content-card video-preview">
+                        <video id="videoPlayer" controls width="100%" poster="{{course_module.mduImage.url}}" >
+                            <source src="{{course_module.mduVideo.url}}" type="video/mp4">
+                            <source src="{{course_module.mduVideo.url}}" type="video/webm">
+                            <p>Your browser does not support the video tag.
+                               You can <a href="movie.mp4">download the MP4 version</a> instead.</p>
+                        </video>
+                        <i class="fas fa-play-circle"></i>
+                        <h3>{{course_module.lesson}} Video Lesson ({{course_module.duration}} :: duration)</h3>
+                        <p>Watch the complete module for better learning..</p>
+                        <form class="auth-form" id="registerForm" method="POST" action="">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <input type="text" name="comment_video" placeholder="Write your view about this Module....">
+                            </div>
+                            <button class="start-btn"> send <i class="fas fa-play"></i></button>
+                        </form>
+                    </div>
+
+                    {% if course_module.mduDocs %}
+                    <div class="content-card reading">
+                        <a style="text-decoration:none;" href="{% url 'all_download' pk=course_module.id doc_type='module_doc' %}" download>
+                            <i class="fas fa-book-reader"></i>
+                            <h3>Reading Materials</h3>
+                            <p>Download PDF notes and reference guide</p>
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="content-card reading">
+                        <i class="fas fa-book-reader"></i>
+                        <h3>No Reading Materials was given..</h3>
+                        <p>No Download reference guide provided..</p>
+                    </div>
+                    {% endif %}
+                    <div class="content-card exercise">
+                        {% if course_module.modulepracticeexercise_set.all %}
+                        <a style="color:white; text-decoration:none;" href="{% url 'display_exercise' pk=course_module.id %}">
+                            <i class="fas fa-tasks"></i>
+                            <h3>Practice Exercises</h3>
+                            <p>Hands-on coding challenges</p>
+                        </a>
+                        {% else %}
+                        <i class="fas fa-tasks"></i>
+                        <h3>No Practice Exercises</h3>
+                        <h3>OR</h3>
+                        <p>Hands-on coding challenges</p>
+                        {% endif %}
+                    </div>
+                    <div class="content-card exercise">
+
+                        <h3>Students Reviews....</h3>
+                        {% for element in module_reviews %}
+                        <div class="course-meta" style="color:none; display: flex; gap: 5px;">
+                            <div style="padding: 2px;">
+                                <a href="{{element.rev_by.profImage.url}}">
+                                    <img style="width: 30px;height: 30px;border-radius: 20px;" src="{{element.rev_by.profImage.url}}" alt="Profile" class="profile-avatar">
+                                </a>
+                             </div>
+                             <p style="padding: 2px;">{{element.comment}}...</p>
+                         </div>
+                        <hr>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+<script>
+        const videoPlayer = document.getElementById('videoPlayer');
+        const statusText = document.getElementById('statusMessage');
+
+        // Triggered every time the video current time updates during playback
+        videoPlayer.ontimeupdate = function() {
+            const watchedSeconds = Math.floor(videoPlayer.currentTime);
+
+            // Send watched time to Django using AJAX request
+            fetch(`/track-user-mod-progress/{{ course_module.id }}/?watched=${watchedSeconds}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.completed) {
+                        statusText.textContent = "🎉 Module Completed!";
+                    } else {
+                        statusText.textContent = `Watching... ${watchedSeconds} seconds done`;
+                    }
+                })
+                .catch(error => console.error("Error tracking progress:", error));
+        };
+    </script>
+{% endblock %}

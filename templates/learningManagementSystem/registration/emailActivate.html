@@ -1,0 +1,21 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block title %}Register - LearnSmart{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="fas fa-user-plus"></i>
+            <h1>Get Link..</h1>
+            <p>Join thousands of learners worldwide</p>
+        </div>
+        <form class="auth-form" id="registerForm" method="POST" action="">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+            <button type="submit" class="auth-btn">Send Link</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

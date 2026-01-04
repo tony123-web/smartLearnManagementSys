@@ -1,0 +1,59 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block content %}
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Master Skills at Your Pace</h1>
+            <p class="hero-subtitle">Adaptive learning platform that personalizes your educational journey with AI-driven content recommendations and real-time progress tracking.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">{{acct.count}}</span>
+                    <span>Students</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">{{courses.count}}</span>
+                    <span>Courses</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">{{success_gain.count}}</span>
+                    <span>Success Rate</span>
+                </div>
+            </div>
+            <a style="text-decoration:none;" href="{% url 'course_list' %}">
+                <button class="cta-button" >
+                    Explore Courses <i class="fas fa-arrow-right"></i>
+                </button>
+            </a>
+        </div>
+        <div class="hero-image">
+            <div class="floating-card">
+                <i class="fas fa-chart-line"></i>
+                <span>Adaptive Learning</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="courses" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose LearnSmart?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-brain feature-icon"></i>
+                    <h3>AI-Powered Adaptation</h3>
+                    <p>Content adjusts to your learning style and performance in real-time.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bell feature-icon"></i>
+                    <h3>Real-Time Notifications</h3>
+                    <p>Stay updated with progress milestones and new content instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h3>Mobile-First Design</h3>
+                    <p>Learn anywhere, anytime on any device seamlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

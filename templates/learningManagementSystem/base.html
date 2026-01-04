@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" class="{% if request.user.is_authenticated %}dark{% else %}dark{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LearnSmart LMS{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'learningManagementSystem/webStyle.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" style="text-decoration:none;">
+                <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>LearnSmart</span>
+            </div>
+            </a>
+            <a href="{% url 'course_list' %}" class="nav-link">Courses</a>
+            <div class="nav-menu" id="navMenu">
+<!--                <a href="/" class="nav-link">Home</a>-->
+                {% if request.user.is_authenticated %}
+                <a href="{%url 'user-board' pk=request.user.id %}" class="nav-link">Dashboard</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="nav-link">Login</a>
+                <a href="{% url 'user_reg' %}" class="nav-link">Sign UP</a>
+                <a href="{% url 'activate_link' %}" class="nav-link">Activation Link</a>
+                {% endif %}
+                <a href="#" class="nav-link">About</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            {% if request.user.is_authenticated %}
+            <a href="{%url 'inst_notice' %}" style="text-decoration:none;">
+                <div class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell" style="color:white;"></i>
+                    {% if instructor %}
+                    <span style="color:red;" class="notification-badge">{{notice.count}}</span>
+                    {% elif student %}
+                    <span style="color:red;" class="notification-badge">{{studentNot.count}}</span>
+                    {% else %}
+                    <span style="color:red;" class="notification-badge"></span>
+                    {% endif %}
+                </div>
+            </a>
+            {% else %}
+            <div class="notification-bell" id="notificationBell_">
+                <i class="fas fa-bell" style="color:white;"></i>
+                <span style="color:red;" class="notification-badge">0</span>
+            </div>
+            {% endif %}
+        </div>
+
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{% static 'learningManagementSystem/webScript.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    console.log('just testing')
+    {% for message in messages %}
+        Swal.fire({
+              icon: '{{ message.tags }}',
+              title: '{{ message.tags|capfirst }}',
+              text: '{{ message }}',
+              timer: 5000,
+        });
+    {% endfor %}
+
+</script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

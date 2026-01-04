@@ -1,0 +1,78 @@
+{% extends 'learningManagementSystem/base.html' %}
+{% block title %}Register - LearnSmart{% endblock title %}
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Create A MODULE</h1>
+        </div>
+        <form class="auth-form" id="registerForm" method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <select id="categoryFilter" style="word-break: break-word;" name="course" required>
+                <option value="">Choose Course.</option>
+                {% for item in courses %}
+                <option  value="{{item.id}}">{{item.title}}</option>
+                {% endfor %}
+            </select>
+            </div>
+            <div class="form-group">
+                <select id="levelFilter" style="word-break: break-word;" name="mod_level" required>
+                    <option value="">how student watch module</option>
+                    <option  value="1">first</option>
+                    <option  value="2">second</option>
+                    <option  value="3">third</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Module Title(90 max)..</label>
+                    <input type="text" name="module_title" maxlength="90" placeholder="Introduction to python for Beginners..." required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" name="description" placeholder="add small description..." required>
+                </div>
+            </div>
+            <div class="form-group">
+                    <label>How we call you ?</label>
+                    <input type="text" name="specialization" placeholder="Backend developer.." required>
+            </div>
+            <div class="form-group">
+                      <label>How long is module?(In seconds)..</label>
+                      <input type="number" name="duration" placeholder="2 hours..." required>
+            </div>
+            <div class="form-group">
+                    <label>How many Lessons ?</label>
+                    <input type="number" name="lesson"  required>
+            </div>
+            <div class="form-group">
+                <label>Cover Image</label>
+                <input type="file" name="module_cover" required>
+            </div>
+            <div class="form-group">
+                <label>Upload Video</label>
+                <input type="file" name="module_video" required>
+            </div>
+            <div class="form-group">
+                <label>Upload Document(Optional)</label>
+                <input type="file" name="module_doc" >
+            </div>
+            <button type="submit" class="auth-btn">Create Module</button>
+        </form><br>
+        <div class="owner-action" style="display: flex; gap: 5px; justify-content: center; gap:30px;">
+            <div class="action-option">
+                <a href="{% url 'create_course' %}" style="color: white; text-decoration:none;">
+                    <button class="start-btn">Add Course<i class="fas fa-play"></i></button>
+                </a>
+            </div>
+            <div class="action-option">
+                <a href="{% url 'practice_exercise' %}" style="color: white; text-decoration:none;">
+                    <button class="start-btn">Add Exercise<i class="fas fa-play"></i></button>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
